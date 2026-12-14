@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
+    <RootNamespace>Yunbei</RootNamespace>
+    <AssemblyName>Yunbei</AssemblyName>
+    <Version>0.2.14</Version>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishSingleFile>false</PublishSingleFile>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <YunbeiRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..\..'))</YunbeiRoot>
+    <ApplicationIcon>$(YunbeiRoot)\resources\app_logo.ico</ApplicationIcon>
+    <PythonVersion>3.12.10</PythonVersion>
+    <EngineRuntime>$(YunbeiRoot)\engine\runtime</EngineRuntime>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="$(YunbeiRoot)\resources\app_logo.png" Link="Assets\app_logo.png"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.9457" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
+    <PackageDownload Include="python" Version="[$(PythonVersion)]" Condition="'$(FrontendOnly)' != 'true'" />
+  </ItemGroup>
+
+  <!-- 非 MSIX 项目发布时主动带上应用自己的 PRI 与编译后布局。 -->
+  <Target Name="PublishYunbeiFiles" AfterTargets="Publish">
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).pri;$(TargetDir)App.xbf"
+          DestinationFolder="$(PublishDir)" />
+    <Message Importance="high" Text="Published Yunbei.pri and App.xbf to $(PublishDir)" />
+  </Target>
+  <Target Name="PublishPythonRuntime" AfterTargets="PublishYunbeiFiles" Condition="'$(FrontendOnly)' != 'true'">
+    <ItemGroup>
+      <RuntimeFile Include="$(NuGetPackageRoot)\python\$(PythonVersion)\tools\**\*" />
+    </ItemGroup>
+    <Error Condition="!Exists('$(NuGetPackageRoot)\python\$(PythonVersion)\tools\python.exe')" Text="Python $(PythonVersion) was not found under $(NuGetPackageRoot)." />
+    <Copy SourceFiles="@(RuntimeFile)"
+          DestinationFiles="@(RuntimeFile->'$(EngineRuntime)\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

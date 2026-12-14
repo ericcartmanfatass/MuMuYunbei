@@ -1,0 +1,7 @@
+IMPORTS
+  GetModuleFileNameW=KERNEL32.GetModuleFileNameW
+  SetCurrentDirectoryW=KERNEL32.SetCurrentDirectoryW
+  GetFileAttributesW=KERNEL32.GetFileAttributesW
+  ExitProcess=KERNEL32.ExitProcess
+  ShellExecuteW=SHELL32.ShellExecuteW
+  MessageBoxW=USER32.MessageBoxW

@@ -1,0 +1,410 @@
+<Application
+    x:Class="Yunbei.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Yunbei">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="YbMenuSurface" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="YbControl" Color="#F6F7F9"/>
+                    <SolidColorBrush x:Key="YbStepperFillHover" Color="#EEF0F3"/>
+                    <SolidColorBrush x:Key="YbStepperFillFocused" Color="#F6F7F9"/>
+                    <SolidColorBrush x:Key="YbStepperFillDisabled" Color="#FAFBFC"/>
+                    <SolidColorBrush x:Key="YbChoiceFrame" Color="#E2E5EA"/>
+                    <SolidColorBrush x:Key="YbChoiceCenter" Color="#FFFFFF"/>
+                    <Thickness x:Key="YbStepperEdges">0,1,1,1</Thickness>
+                    <SolidColorBrush x:Key="YbText" Color="#202124"/>
+                    <SolidColorBrush x:Key="YbMuted" Color="#656A73"/>
+                    <SolidColorBrush x:Key="YbChoiceOff" Color="#878C95"/>
+                    <SolidColorBrush x:Key="YbActionTint" Color="#FCE8E6"/>
+                    <SolidColorBrush x:Key="YbAction" Color="#D7524A"/>
+                    <SolidColorBrush x:Key="YbActionHover" Color="#E06058"/>
+                    <SolidColorBrush x:Key="YbActionPressed" Color="#BD433C"/>
+                    <SolidColorBrush x:Key="YbChoiceHover" Color="#0A202124"/>
+                    <SolidColorBrush x:Key="YbCanvas" Color="#F3F5F8"/>
+                    <SolidColorBrush x:Key="YbCanvasMica" Color="#F3F5F8" Opacity="0.90"/>
+                    <SolidColorBrush x:Key="YbNav" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="YbSurface" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="YbInset" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="YbStroke" Color="#E2E5EA"/>
+                    <SolidColorBrush x:Key="YbTextRed" Color="#C34B44"/>
+                    <SolidColorBrush x:Key="YbTint" Color="#FCE8E6"/>
+                    <SolidColorBrush x:Key="YbIndicator" Color="#D7524A"/>
+                    <SolidColorBrush x:Key="YbNeutralTint" Color="#F0F1F4"/>
+                    <SolidColorBrush x:Key="YbGood" Color="#39805A"/>
+                    <SolidColorBrush x:Key="YbGoodTint" Color="#E8F3EC"/>
+                    <SolidColorBrush x:Key="YbWarning" Color="#95652E"/>
+                    <SolidColorBrush x:Key="YbWarningTint" Color="#FAF0E2"/>
+                    <SolidColorBrush x:Key="YbError" Color="#B84141"/>
+                    <SolidColorBrush x:Key="YbErrorTint" Color="#FCE8E8"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="YbMenuSurface" Color="#202227"/>
+                    <SolidColorBrush x:Key="YbControl" Color="#292C32"/>
+                    <SolidColorBrush x:Key="YbStepperFillHover" Color="#31343B"/>
+                    <SolidColorBrush x:Key="YbStepperFillFocused" Color="#292C32"/>
+                    <SolidColorBrush x:Key="YbStepperFillDisabled" Color="#25272C"/>
+                    <SolidColorBrush x:Key="YbChoiceFrame" Color="#363940"/>
+                    <SolidColorBrush x:Key="YbChoiceCenter" Color="#FFFFFF"/>
+                    <Thickness x:Key="YbStepperEdges">0,1,1,1</Thickness>
+                    <SolidColorBrush x:Key="YbText" Color="#F2F2F2"/>
+                    <SolidColorBrush x:Key="YbMuted" Color="#B9BCC4"/>
+                    <SolidColorBrush x:Key="YbChoiceOff" Color="#A1A6AF"/>
+                    <SolidColorBrush x:Key="YbActionTint" Color="#3D2C2F"/>
+                    <SolidColorBrush x:Key="YbAction" Color="#D7524A"/>
+                    <SolidColorBrush x:Key="YbActionHover" Color="#E06058"/>
+                    <SolidColorBrush x:Key="YbActionPressed" Color="#BD433C"/>
+                    <SolidColorBrush x:Key="YbChoiceHover" Color="#0FF2F2F2"/>
+                    <SolidColorBrush x:Key="YbCanvas" Color="#16181C"/>
+                    <SolidColorBrush x:Key="YbCanvasMica" Color="#16181C" Opacity="0.90"/>
+                    <SolidColorBrush x:Key="YbNav" Color="#202227"/>
+                    <SolidColorBrush x:Key="YbSurface" Color="#202227"/>
+                    <SolidColorBrush x:Key="YbInset" Color="#202227"/>
+                    <SolidColorBrush x:Key="YbStroke" Color="#363940"/>
+                    <SolidColorBrush x:Key="YbTextRed" Color="#E58B83"/>
+                    <SolidColorBrush x:Key="YbTint" Color="#3D2C2F"/>
+                    <SolidColorBrush x:Key="YbIndicator" Color="#E58B83"/>
+                    <SolidColorBrush x:Key="YbNeutralTint" Color="#30333A"/>
+                    <SolidColorBrush x:Key="YbGood" Color="#92C9A5"/>
+                    <SolidColorBrush x:Key="YbGoodTint" Color="#293B32"/>
+                    <SolidColorBrush x:Key="YbWarning" Color="#DDB57F"/>
+                    <SolidColorBrush x:Key="YbWarningTint" Color="#3B3229"/>
+                    <SolidColorBrush x:Key="YbError" Color="#F09393"/>
+                    <SolidColorBrush x:Key="YbErrorTint" Color="#402B30"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="YbMenuSurface" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbControl" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbStepperFillHover" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbStepperFillFocused" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbStepperFillDisabled" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbChoiceFrame" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="YbChoiceCenter" Color="{ThemeResource SystemColorHighlightTextColor}"/>
+                    <Thickness x:Key="YbStepperEdges">0,1,1,1</Thickness>
+                    <SolidColorBrush x:Key="YbText" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="YbMuted" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="YbChoiceOff" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="YbActionTint" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbAction" Color="{ThemeResource SystemColorHighlightColor}"/>
+                    <SolidColorBrush x:Key="YbActionHover" Color="{ThemeResource SystemColorHighlightColor}"/>
+                    <SolidColorBrush x:Key="YbActionPressed" Color="{ThemeResource SystemColorHighlightColor}"/>
+                    <SolidColorBrush x:Key="YbChoiceHover" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbCanvas" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbCanvasMica" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbNav" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbSurface" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbInset" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbStroke" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="YbTextRed" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="YbTint" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbIndicator" Color="{ThemeResource SystemColorHighlightColor}"/>
+                    <SolidColorBrush x:Key="YbNeutralTint" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbGood" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="YbGoodTint" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbWarning" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="YbWarningTint" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="YbError" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="YbErrorTint" Color="{ThemeResource SystemColorWindowColor}"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="Screen" TargetType="Grid">
+                <Setter Property="Background" Value="{ThemeResource YbCanvas}"/>
+            </Style>
+            <!-- 只在窗口支持 Mica 时给底层留出透明度。卡片、按钮和输入框均为普通主题画刷。 -->
+            <Style x:Key="ScreenMica" TargetType="Grid">
+                <Setter Property="Background" Value="{ThemeResource YbCanvasMica}"/>
+            </Style>
+            <Style x:Key="NavStrip" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource YbNav}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource YbStroke}"/>
+                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            </Style>
+            <Style x:Key="PanelCard" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource YbSurface}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource YbStroke}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="Padding" Value="14,12"/>
+            </Style>
+            <Style x:Key="InnerCard" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource YbInset}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource YbStroke}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="9"/>
+                <Setter Property="Padding" Value="14,10"/>
+            </Style>
+            <Style x:Key="Badge" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource YbControl}"/>
+                <Setter Property="CornerRadius" Value="7"/>
+                <Setter Property="Padding" Value="9,4"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="RedTile" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource YbTint}"/>
+                <Setter Property="CornerRadius" Value="8"/>
+            </Style>
+            <Style x:Key="RedIcon" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource YbTextRed}"/>
+            </Style>
+            <Style x:Key="ActiveLabel" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource YbText}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Style>
+            <Style x:Key="ActiveTabTile" TargetType="Border" BasedOn="{StaticResource RedTile}">
+                <Setter Property="Background" Value="{ThemeResource YbActionTint}"/>
+            </Style>
+            <Style x:Key="ActiveTabIcon" TargetType="FontIcon" BasedOn="{StaticResource RedIcon}"/>
+            <Style x:Key="ActiveLine" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource YbIndicator}"/>
+                <Setter Property="Height" Value="3"/>
+                <Setter Property="CornerRadius" Value="1.5"/>
+            </Style>
+            <Style x:Key="NeutralIcon" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource YbMuted}"/>
+            </Style>
+            <Style x:Key="NeutralTile" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource YbNeutralTint}"/>
+            </Style>
+            <Style x:Key="ErrorIcon" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource YbError}"/>
+            </Style>
+            <Style x:Key="ErrorTile" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource YbErrorTint}"/>
+            </Style>
+            <Style x:Key="GoodIcon" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource YbGood}"/>
+            </Style>
+            <Style x:Key="GoodTile" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource YbGoodTint}"/>
+            </Style>
+            <Style x:Key="WaitIcon" TargetType="FontIcon">
+                <Setter Property="Foreground" Value="{ThemeResource YbWarning}"/>
+            </Style>
+            <Style x:Key="WaitTile" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource YbWarningTint}"/>
+            </Style>
+            <Style x:Key="ConnectionOn" TargetType="Ellipse">
+                <Setter Property="Fill" Value="{ThemeResource YbGood}"/>
+            </Style>
+            <Style x:Key="ConnectionOff" TargetType="Ellipse">
+                <Setter Property="Fill" Value="{ThemeResource YbError}"/>
+            </Style>
+            <!-- 菜单由独立的 Popup 承载，在展示器和菜单项上都使用窗口的实际主题。 -->
+            <Style x:Key="AppearanceMenu" TargetType="MenuFlyoutPresenter">
+                <Setter Property="Background" Value="{ThemeResource YbMenuSurface}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource YbStroke}"/>
+                <Setter Property="Foreground" Value="{ThemeResource YbText}"/>
+            </Style>
+            <Style x:Key="AppearanceMenuLight" TargetType="MenuFlyoutPresenter" BasedOn="{StaticResource AppearanceMenu}">
+                <Setter Property="RequestedTheme" Value="Light"/>
+            </Style>
+            <Style x:Key="AppearanceMenuDark" TargetType="MenuFlyoutPresenter" BasedOn="{StaticResource AppearanceMenu}">
+                <Setter Property="RequestedTheme" Value="Dark"/>
+            </Style>
+            <Style x:Key="StepperEnd" TargetType="Border">
+                <Setter Property="CornerRadius" Value="0,6,6,0"/>
+                <Setter Property="BorderThickness" Value="{ThemeResource YbStepperEdges}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource YbStroke}"/>
+                <Setter Property="Background" Value="{ThemeResource YbControl}"/>
+            </Style>
+            <Style x:Key="StepperEndHover" TargetType="Border" BasedOn="{StaticResource StepperEnd}">
+                <Setter Property="Background" Value="{ThemeResource YbStepperFillHover}"/>
+            </Style>
+            <Style x:Key="StepperEndFocused" TargetType="Border" BasedOn="{StaticResource StepperEnd}">
+                <Setter Property="BorderBrush" Value="{ThemeResource YbIndicator}"/>
+                <Setter Property="Background" Value="{ThemeResource YbStepperFillFocused}"/>
+            </Style>
+            <Style x:Key="StepperEndDisabled" TargetType="Border" BasedOn="{StaticResource StepperEnd}">
+                <Setter Property="Background" Value="{ThemeResource YbStepperFillDisabled}"/>
+            </Style>
+            <Style x:Key="SettingsRule" TargetType="Border">
+                <Setter Property="Height" Value="1"/>
+                <Setter Property="Background" Value="{ThemeResource YbStroke}"/>
+            </Style>
+            <Style x:Key="BodyLabel" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource YbText}"/>
+            </Style>
+            <Style x:Key="Muted" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource YbMuted}"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="HeadingFont" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="18"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="GroupHeading" TargetType="TextBlock" BasedOn="{StaticResource HeadingFont}">
+                <Setter Property="Foreground" Value="{ThemeResource YbText}"/>
+            </Style>
+            <Style x:Key="LogRow" TargetType="ListViewItem">
+                <Setter Property="Foreground" Value="{ThemeResource YbText}"/>
+                <Setter Property="Padding" Value="16,1"/>
+                <Setter Property="MinHeight" Value="0"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            </Style>
+            <Style x:Key="Segment" TargetType="RadioButton">
+                <Setter Property="Foreground" Value="{ThemeResource YbText}"/>
+                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                <Setter Property="VerticalAlignment" Value="Stretch"/>
+                <Setter Property="MinHeight" Value="32"/>
+                <Setter Property="MinWidth" Value="0"/>
+                <Setter Property="UseSystemFocusVisuals" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid x:Name="Root" Background="Transparent">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal"/>
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Hover.Opacity" Value="1"/>
+                                                <Setter Target="Dot.Stroke" Value="{ThemeResource YbActionHover}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Hover.Opacity" Value="1"/>
+                                                <Setter Target="Dot.Stroke" Value="{ThemeResource YbActionPressed}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Root.Opacity" Value="0.48"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="CheckStates">
+                                        <VisualState x:Name="Unchecked"/>
+                                        <VisualState x:Name="Checked">
+                                            <VisualState.Setters>
+                                                <Setter Target="Selected.Opacity" Value="1"/>
+                                                <Setter Target="Dot.Opacity" Value="1"/>
+                                                <Setter Target="Ring.Opacity" Value="0"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border Background="{ThemeResource YbControl}" BorderBrush="{ThemeResource YbChoiceFrame}" BorderThickness="1" CornerRadius="7"/>
+                                <Border x:Name="Selected" Background="{ThemeResource YbActionTint}" CornerRadius="7" Opacity="0"/>
+                                <Border x:Name="Hover" Background="{ThemeResource YbChoiceHover}" CornerRadius="7" Opacity="0"/>
+                                <Grid ColumnSpacing="8" Margin="8,4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid Width="16" Height="16">
+                                        <Ellipse x:Name="Dot" Fill="{ThemeResource YbChoiceCenter}" Stroke="{ThemeResource YbAction}" StrokeThickness="5" Opacity="0"/>
+                                        <Ellipse x:Name="Ring" Stroke="{ThemeResource YbChoiceOff}" StrokeThickness="1"/>
+                                    </Grid>
+                                    <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!-- 时间和正文共享中西文字体、字重、字号与首行行框，不再单独平移字形。 -->
+            <Style x:Key="LogLine" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+                <Setter Property="FontWeight" Value="Normal"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="LineHeight" Value="20"/>
+                <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+            </Style>
+            <Style x:Key="LogMessage" TargetType="TextBlock" BasedOn="{StaticResource LogLine}">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="IsTextSelectionEnabled" Value="True"/>
+                <Setter Property="Foreground" Value="{ThemeResource YbText}"/>
+            </Style>
+            <ItemsPanelTemplate x:Key="LogPanel">
+                <ItemsStackPanel Orientation="Vertical" ItemsUpdatingScrollMode="KeepItemsInView"/>
+            </ItemsPanelTemplate>
+            <!-- 选择器直接给虚拟化列表选行模板。绑定接入 TextBlock；三个 Run 只负责原位显示。 -->
+            <DataTemplate x:Key="InfoLogMessage">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource LogLine}" Text="{Binding Stamp}"
+                               Foreground="{ThemeResource YbMuted}"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource LogMessage}" local:LogParts.Entry="{Binding}">
+                        <TextBlock.Inlines><Run Foreground="{ThemeResource YbText}"/><Run Foreground="{ThemeResource YbText}"/><Run Foreground="{ThemeResource YbMuted}"/></TextBlock.Inlines>
+                    </TextBlock>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="DetailLogMessage">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource LogLine}" Text="{Binding Stamp}"
+                               Foreground="{ThemeResource YbMuted}"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource LogMessage}" Text="{Binding Message}" Foreground="{ThemeResource YbMuted}"/>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="SuccessLogMessage">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource LogLine}" Text="{Binding Stamp}"
+                               Foreground="{ThemeResource YbMuted}"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource LogMessage}" local:LogParts.Entry="{Binding}">
+                        <TextBlock.Inlines><Run Foreground="{ThemeResource YbGood}"/><Run Foreground="{ThemeResource YbText}"/><Run Foreground="{ThemeResource YbMuted}"/></TextBlock.Inlines>
+                    </TextBlock>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="WarningLogMessage">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource LogLine}" Text="{Binding Stamp}"
+                               Foreground="{ThemeResource YbMuted}"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource LogMessage}" local:LogParts.Entry="{Binding}">
+                        <TextBlock.Inlines><Run Foreground="{ThemeResource YbWarning}"/><Run Foreground="{ThemeResource YbText}"/><Run Foreground="{ThemeResource YbMuted}"/></TextBlock.Inlines>
+                    </TextBlock>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="AttentionLogMessage">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource LogLine}" Text="{Binding Stamp}"
+                               Foreground="{ThemeResource YbMuted}"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource LogMessage}" local:LogParts.Entry="{Binding}">
+                        <TextBlock.Inlines><Run Foreground="{ThemeResource YbWarning}" FontWeight="SemiBold"/><Run Foreground="{ThemeResource YbText}"/><Run Foreground="{ThemeResource YbMuted}"/></TextBlock.Inlines>
+                    </TextBlock>
+                </Grid>
+            </DataTemplate>
+            <DataTemplate x:Key="ErrorLogMessage">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource LogLine}" Text="{Binding Stamp}"
+                               Foreground="{ThemeResource YbMuted}"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource LogMessage}" local:LogParts.Entry="{Binding}">
+                        <TextBlock.Inlines><Run Foreground="{ThemeResource YbError}"/><Run Foreground="{ThemeResource YbText}"/><Run Foreground="{ThemeResource YbMuted}"/></TextBlock.Inlines>
+                    </TextBlock>
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
